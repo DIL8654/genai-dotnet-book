@@ -1,1 +1,22 @@
-usage.jsonl
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Secrets and local settings
+.env
+**/.env
+
+# .NET build output
+bin/
+obj/
+*.user
+
+# Java and Gradle build output
+build/
+.gradle/
+out/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
