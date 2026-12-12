@@ -1,0 +1,12 @@
+I forgot my password and cannot sign in
+The password reset email never arrives
+How do I change my login credentials?
+My invoice shows the wrong VAT number
+Please send me a copy of last month's invoice
+The export to CSV is missing the last column
+The dashboard is slow when I open the reports page
+How do I add a new user to my team?
+Our SSO login redirects back to the sign-in page
+Can I get a refund for the annual plan?
+The mobile app crashes when I attach a photo
+Reset my two-factor authentication device
