@@ -1,0 +1,9 @@
+{
+  "note": "Illustrative prices in USD per million tokens. Copy real numbers from each provider's pricing page, and check them again before you rely on them.",
+  "currency": "USD",
+  "models": {
+    "gemma3:4b":     { "inputPerMillion": 0.00, "outputPerMillion": 0.00 },
+    "example-small": { "inputPerMillion": 0.15, "outputPerMillion": 0.60 },
+    "example-large": { "inputPerMillion": 3.00, "outputPerMillion": 15.00 }
+  }
+}
