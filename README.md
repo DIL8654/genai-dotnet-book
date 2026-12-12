@@ -12,6 +12,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 4 | [`ch04-model-gateway`](ch04-model-gateway/) | A gateway with streaming, timeouts, retries and provider switching by config | draft v0.1 |
 | 5 | [`ch05-triage-desk`](ch05-triage-desk/) | Typed output with validation and repair, and a tool loop with an allow-list and a step limit | draft v0.1 |
 | 6 | [`ch06-cost-meter`](ch06-cost-meter/) | Token usage priced per call, a ledger, per-tenant reports and a daily budget guard | draft v0.1 |
+| 7 | [`ch07-context-packer`](ch07-context-packer/) | A prompt packer: token budget, order, fenced untrusted text, a history window and a summary | draft v0.1 |
 
 Every chapter folder has the same shape:
 

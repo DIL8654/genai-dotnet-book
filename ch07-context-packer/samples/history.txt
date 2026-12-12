@@ -1,0 +1,8 @@
+user: Hi, I am the owner of the Acme workspace.
+assistant: Hello! How can I help you today?
+user: We want to turn on single sign-on for our team of 40 people.
+assistant: Good plan. SSO needs the Business plan. Are you on it?
+user: Yes, Business plan.
+assistant: Great. Open Settings, then Security, then Single sign-on, and choose SAML or OpenID Connect.
+user: We use Okta. I pasted the metadata URL and pressed Test, but it shows an error.
+assistant: What error code does the sign-in page show?
