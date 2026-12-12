@@ -10,6 +10,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 2 | [`ch02-workbench`](ch02-workbench/) | Setup and doctor scripts, Postgres + pgvector, Ollama, Grafana stack | draft v0.1 |
 | 3 | [`ch03-token-lab`](ch03-token-lab/) | A tool that counts tokens and finds tickets by meaning, with local models | draft v0.1 |
 | 4 | [`ch04-model-gateway`](ch04-model-gateway/) | A gateway with streaming, timeouts, retries and provider switching by config | draft v0.1 |
+| 5 | [`ch05-triage-desk`](ch05-triage-desk/) | Typed output with validation and repair, and a tool loop with an allow-list and a step limit | draft v0.1 |
 
 Every chapter folder has the same shape:
 

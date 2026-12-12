@@ -1,0 +1,6 @@
+Subject: Nobody can log in since this morning
+
+Hi, this is Maria from Fjordline Oslo AS (customer id c-1001). Since 08:00 every
+colleague who signs in with single sign-on is sent back to the login page in a loop.
+We have 25 people who cannot work. This is blocking our whole support team.
+Please help as soon as you can.
