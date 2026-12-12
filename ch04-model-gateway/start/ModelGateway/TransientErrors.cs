@@ -18,7 +18,7 @@ public static class TransientErrors
     /// </summary>
     public static bool IsTransient(Exception error)
     {
-        // TODO (lab, section 4.2): return true only for failures that can clear up by themselves.
+        // TODO (lab, section 4.5): return true only for failures that can clear up by themselves.
         //   - TimeoutRejectedException            (our own timeout fired)
         //   - ClientResultException               use IsTransientStatus(e.Status)
         //   - HttpRequestException with a status  use IsTransientStatus((int)code)

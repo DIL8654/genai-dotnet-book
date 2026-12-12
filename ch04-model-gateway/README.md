@@ -2,7 +2,7 @@
 
 **Goal:** build the one place in your code that talks to models. It keeps conversation history (models remember nothing), streams answers, times out slow calls, retries the failures worth retrying, and switches provider by configuration only.
 
-**Time:** about 75 minutes. **Book section:** chapter 4, sections 4.3 to 4.8.
+**Time:** about 75 minutes. **Book section:** chapter 4, sections 4.4 to 4.11.
 
 ## What the code does
 
@@ -104,7 +104,7 @@ Cloud calls cost money and send your text to another company. Everything in this
 
    Expected: all pass in a few seconds, without Ollama running.
 
-7. **Do the lab.** Open `start/ModelGateway/TransientErrors.cs`. `IsTransient` is a `TODO`. Write it using section 4.2 of the book, then:
+7. **Do the lab.** Open `start/ModelGateway/TransientErrors.cs`. `IsTransient` is a `TODO`. Write it using section 4.5 of the book, then:
 
    ```bash
    dotnet test -p:Lab=start

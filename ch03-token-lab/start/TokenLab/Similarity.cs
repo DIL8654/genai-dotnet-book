@@ -12,7 +12,7 @@ public static class Similarity
     /// </summary>
     public static double Cosine(IReadOnlyList<float> a, IReadOnlyList<float> b)
     {
-        // TODO (lab, section 3.5):
+        // TODO (lab, section 3.8):
         // 1. Throw an ArgumentException if the two vectors have different lengths.
         // 2. Loop once, adding up: the dot product, and the squared length of each vector.
         // 3. If either squared length is 0, return 0.

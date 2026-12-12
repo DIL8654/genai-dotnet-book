@@ -17,7 +17,7 @@ public sealed class Diagnoser(IChatClient chat, int maxLines = 200)
         string log = SecretMasker.Hide(LogTrimmer.KeepLast(rawLog, maxLines));
 
         // TODO (lab step 3): build the messages, set the options and stream the answer.
-        // See chapter 1, section 1.6, or ../final for the finished code.
+        // See chapter 1, section 1.10, or ../final for the finished code.
         await Task.CompletedTask;
         _ = log;
         yield break;

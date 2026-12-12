@@ -2,7 +2,7 @@
 
 **Goal:** see what a model sees. Build a small command-line tool that shows how text is split into tokens, finds which help-desk tickets mean the same as a question, and compares your token estimate with the number a model reports.
 
-**Time:** about 60 minutes. **Book section:** chapter 3, sections 3.4 to 3.7.
+**Time:** about 60 minutes. **Book section:** chapter 3, sections 3.6 to 3.10.
 
 ## What the code does
 
@@ -82,7 +82,7 @@ If Ollama is not running, start the Ollama app, or run `ollama serve` in a secon
 
    Expected: all pass, without Ollama running.
 
-5. **Do the lab.** Open `start/TokenLab/Similarity.cs`. `Cosine` is a `TODO`. Write it using section 3.5 of the book, then:
+5. **Do the lab.** Open `start/TokenLab/Similarity.cs`. `Cosine` is a `TODO`. Write it using section 3.8 of the book, then:
 
    ```bash
    dotnet test -p:Lab=start

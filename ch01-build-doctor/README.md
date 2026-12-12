@@ -2,7 +2,7 @@
 
 **Goal:** build a small command-line tool that reads a failing build log and explains the cause and a likely fix, using a model that runs on your laptop.
 
-**Time:** about 45 minutes. **Book section:** chapter 1, sections 1.4 to 1.6.
+**Time:** about 45 minutes. **Book section:** chapter 1, sections 1.8 to 1.11.
 
 ## What the code does
 
@@ -22,26 +22,11 @@ failing build log ─► LogTrimmer ─► SecretMasker ─► Prompts ─► IC
 | `Diagnoser.cs` | Ties it together: trim, mask, build the messages, call the model with temperature 0.2 and a 600-token cap, and stream the reply. |
 | `tests/` | Checks trimming, masking and the model call, using `FakeChatClient` instead of a real model. Free, fast, same result every time. |
 
-## Set up your machine
+## Before you start
 
-You need three tools: the .NET 10 SDK, Ollama (runs the AI model on your laptop) and one model.
-
-| Tool | macOS | Linux | Windows |
-| --- | --- | --- | --- |
-| the .NET 10 SDK | `brew install --cask dotnet-sdk` | download from https://dotnet.microsoft.com/download | download from https://dotnet.microsoft.com/download |
-| Ollama | `brew install ollama` | `curl -fsSL https://ollama.com/install.sh \| sh` | installer from https://ollama.com/download |
-| Model (3 GB, once) | `ollama pull gemma3:4b` | same | same |
-
-Check each one:
-
-```bash
-dotnet --version   # `dotnet --version` shows `10.x`
-ollama --version             # prints a version
-ollama list                  # shows gemma3:4b
-```
-
-If Ollama is not running, start the Ollama app, or run `ollama serve` in a second terminal.
-No account, API key or credit card is needed for this chapter.
+- .NET 10 SDK: `dotnet --version` shows `10.x`
+- Ollama: `ollama --version` works
+- The model, once: `ollama pull gemma3:4b` (about 3 GB)
 
 Chapter 2 sets up the full workbench with one script. For this chapter, these three are enough.
 
@@ -65,7 +50,7 @@ Chapter 2 sets up the full workbench with one script. For this chapter, these th
 
    Expected: all tests pass.
 
-3. **Build it yourself.** Open `start/BuildDoctor/Diagnoser.cs`. Steps 2 to 4 are a `TODO`. Write them using section 1.6 of the book, then check your work:
+3. **Build it yourself.** Open `start/BuildDoctor/Diagnoser.cs`. Steps 2 to 4 are a `TODO`. Write them using section 1.10 of the book, then check your work:
 
    ```bash
    dotnet test -p:Lab=start
