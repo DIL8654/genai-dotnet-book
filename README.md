@@ -7,7 +7,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | Chapter | Folder | What you build | Status |
 | --- | --- | --- | --- |
 | 1 | [`ch01-build-doctor`](ch01-build-doctor/) | A CLI that explains a failing build log with a local model | draft v0.1 |
-| 2 | `ch02-workbench` | Setup and doctor scripts, Postgres + pgvector, Ollama, Grafana stack | planned |
+| 2 | [`ch02-workbench`](ch02-workbench/) | Setup and doctor scripts, Postgres + pgvector, Ollama, Grafana stack | draft v0.1 |
 
 Every chapter folder has the same shape:
 

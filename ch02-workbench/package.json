@@ -1,0 +1,17 @@
+{
+  "name": "helpdesk-workbench",
+  "private": true,
+  "description": "Short names for the workbench commands. Same as running the scripts by hand.",
+  "scripts": {
+    "setup": "./setup.sh",
+    "models": "./setup.sh --models",
+    "doctor": "./doctor.sh",
+    "up": "docker compose up -d",
+    "up:ollama": "docker compose --profile ollama up -d",
+    "down": "docker compose down",
+    "reset": "docker compose down -v",
+    "logs": "docker compose logs -f --tail=50",
+    "smoke": "./smoke/send-trace.sh",
+    "test": "bash tests/test-doctor.sh && bash tests/test-smoke.sh"
+  }
+}

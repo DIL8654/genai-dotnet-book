@@ -1,0 +1,106 @@
+# The workbench: everything the book's chapters need, except your .NET or Java code
+# and Ollama (which runs on your machine so it can use your GPU).
+#
+#   docker compose up -d                      start the stack
+#   docker compose --profile ollama up -d     also run Ollama in Docker (Linux, no GPU needed)
+#   docker compose down                       stop it, keep the data
+#   docker compose down -v                    stop it and delete the data
+name: helpdesk-workbench
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Scripts here run once, the first time the database is created.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Your apps send traces, metrics and logs here. It fans them out to the three stores below.
+  otel-collector:
+    image: ${OTEL_COLLECTOR_IMAGE}
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./config/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "${OTLP_GRPC_PORT}:4317"
+      - "${OTLP_HTTP_PORT}:4318"
+    depends_on:
+      - tempo
+      - loki
+
+  tempo:        # traces
+    image: ${TEMPO_IMAGE}
+    command: ["-config.file=/etc/tempo.yaml"]
+    user: root  # lets the data volume be writable on every OS; fine for a laptop
+    volumes:
+      - ./config/tempo.yaml:/etc/tempo.yaml:ro
+      - tempodata:/var/tempo
+    ports:
+      - "${TEMPO_PORT}:3200"
+
+  loki:         # logs
+    image: ${LOKI_IMAGE}
+    command: ["-config.file=/etc/loki/loki.yaml"]
+    volumes:
+      - ./config/loki.yaml:/etc/loki/loki.yaml:ro
+      - lokidata:/loki
+    ports:
+      - "${LOKI_PORT}:3100"
+
+  prometheus:   # metrics
+    image: ${PROMETHEUS_IMAGE}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./config/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
+      - promdata:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT}:9090"
+    depends_on:
+      - otel-collector
+
+  grafana:      # the one window onto all three
+    image: ${GRAFANA_IMAGE}
+    environment:
+      # Local only: no login screen. Never do this on a shared server.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafanadata:/var/lib/grafana
+    ports:
+      - "${GRAFANA_PORT}:3000"
+    depends_on:
+      - prometheus
+      - loki
+      - tempo
+
+  # Optional. Used only with --profile ollama.
+  ollama:
+    image: ${OLLAMA_IMAGE}
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollamadata:/root/.ollama
+
+volumes:
+  pgdata:
+  tempodata:
+  lokidata:
+  promdata:
+  grafanadata:
+  ollamadata:
