@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+build/
+.gradle/
+*.class
+# Local settings (never commit)
+.env
+# Editors and OS
+.idea/
+.vs/
+.vscode/
+.DS_Store
+node_modules/

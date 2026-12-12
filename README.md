@@ -1,0 +1,23 @@
+# Hands-On AI Engineering with .NET: companion code
+
+Free code for the book *Hands-On AI Engineering with .NET: Learn generative AI by building a real multi-tenant agent, from first prompt to production*.
+
+Each chapter has its own folder. Start with the chapter's `README.md`.
+
+| Chapter | Folder | What you build | Status |
+| --- | --- | --- | --- |
+| 1 | [`ch01-build-doctor`](ch01-build-doctor/) | A CLI that explains a failing build log with a local model | draft v0.1 |
+| 2 | `ch02-workbench` | Setup and doctor scripts, Postgres + pgvector, Ollama, Grafana stack | planned |
+
+Every chapter folder has the same shape:
+
+```text
+chNN-name/
+  README.md   step-by-step guide: goal, steps, expected output, troubleshooting
+  start/      where you begin the lab
+  final/      the finished solution
+  tests/      tests that prove it works (dotnet test)
+  samples/    input files for the lab
+```
+
+Licence: code MIT, sample data CC BY 4.0.
