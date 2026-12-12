@@ -1,0 +1,9 @@
+{
+  "default": "ollama",
+  "providers": [
+    { "name": "ollama", "endpoint": "http://localhost:11434/v1", "model": "gemma3:4b", "apiKeyEnv": null },
+    { "name": "openai", "endpoint": "https://api.openai.com/v1", "model": "<set a current model name>", "apiKeyEnv": "OPENAI_API_KEY" },
+    { "name": "claude", "endpoint": "https://api.anthropic.com/v1/", "model": "claude-sonnet-5-5", "apiKeyEnv": "ANTHROPIC_API_KEY" },
+    { "name": "gemini", "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/", "model": "<set a current model name>", "apiKeyEnv": "GEMINI_API_KEY" }
+  ]
+}
