@@ -14,6 +14,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 6 | [`ch06-cost-meter`](ch06-cost-meter/) | Token usage priced per call, a ledger, per-tenant reports and a daily budget guard | draft v0.1 |
 | 7 | [`ch07-context-packer`](ch07-context-packer/) | A prompt packer: token budget, order, fenced untrusted text, a history window and a summary | draft v0.1 |
 | 8 | [`ch08-meaning-search`](ch08-meaning-search/) | Embeddings and pgvector: chunking, tenant-filtered vector search, a saved conversation in PostgreSQL | draft v0.1 |
+| 9 | [`ch09-ingest-desk`](ch09-ingest-desk/) | Ingestion: Markdown, JSON and PDF loaders, structure-aware chunking, product metadata, and an index that stays in step with the files | draft v0.1 |
 
 Every chapter folder has the same shape:
 
