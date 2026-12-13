@@ -18,6 +18,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 10 | [`ch10-answer-desk`](ch10-answer-desk/) | The answer flow: a gate that says "not found", labelled sources, checked citations, a `plan` command and a question-file `check` | draft v0.1 |
 | 11 | [`ch11-agent-desk`](ch11-agent-desk/) | An agent: a tool loop with step and repeat limits, approval for changes, saved runs that can wait and resume | draft v0.1 |
 | 12 | [`ch12-team-desk`](ch12-team-desk/) | A team of agents: a router, a plan that is data and is checked, specialists with their own tools, and a writer | draft v0.1 |
+| 13 | [`ch13-mcp-desk`](ch13-mcp-desk/) | The ticket tools move into an MCP server process; a minimal client; admission rules for tools from outside | draft v0.1 |
 
 Every chapter folder has the same shape:
 
