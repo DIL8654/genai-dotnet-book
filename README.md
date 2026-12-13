@@ -15,6 +15,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 7 | [`ch07-context-packer`](ch07-context-packer/) | A prompt packer: token budget, order, fenced untrusted text, a history window and a summary | draft v0.1 |
 | 8 | [`ch08-meaning-search`](ch08-meaning-search/) | Embeddings and pgvector: chunking, tenant-filtered vector search, a saved conversation in PostgreSQL | draft v0.1 |
 | 9 | [`ch09-ingest-desk`](ch09-ingest-desk/) | Ingestion: Markdown, JSON and PDF loaders, structure-aware chunking, product metadata, and an index that stays in step with the files | draft v0.1 |
+| 10 | [`ch10-answer-desk`](ch10-answer-desk/) | The answer flow: a gate that says "not found", labelled sources, checked citations, a `plan` command and a question-file `check` | draft v0.1 |
 
 Every chapter folder has the same shape:
 

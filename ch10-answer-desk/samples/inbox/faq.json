@@ -1,0 +1,38 @@
+[
+  {
+    "id": "faq-1",
+    "product": "cloud",
+    "question": "How do I reset my password on Fjordline Cloud?",
+    "answer": "Open the sign-in page and press \"Forgot password\". Enter your work email. We send a link that works for 30 minutes. If the email does not arrive, check the spam folder, then ask a workspace owner to send a new invitation."
+  },
+  {
+    "id": "faq-2",
+    "product": "onprem",
+    "question": "How do I reset a password on Fjordline Server?",
+    "answer": "There is no email link on Fjordline Server. A server administrator runs the command fjordline-admin user reset-password with the user's email address on the server. The command prints a one-time password that the user must change at the next sign-in."
+  },
+  {
+    "id": "faq-3",
+    "product": "cloud",
+    "question": "Can I use my own domain name for my workspace?",
+    "answer": "Custom domains are not part of the standard Cloud plans. They are set up by Fjordline support for some customers. Ask your account manager."
+  },
+  {
+    "id": "faq-4",
+    "product": "onprem",
+    "question": "How do I update Fjordline Server to a new version?",
+    "answer": "Download the new package from the customer portal, stop the service, run fjordline-admin upgrade, and start the service again. Take a database backup first: the upgrade changes the database and cannot be undone."
+  },
+  {
+    "id": "faq-5",
+    "product": "general",
+    "question": "Which languages does the Fjordline app support?",
+    "answer": "The app is available in English, Norwegian, Swedish, German and French. The help articles are in English only."
+  },
+  {
+    "id": "faq-6",
+    "product": "cloud",
+    "question": "How many guests can I invite for free?",
+    "answer": "Every workspace can have up to five guests at no cost. Guests can see only the projects that they are invited to. More guests need the Business plan."
+  }
+]
