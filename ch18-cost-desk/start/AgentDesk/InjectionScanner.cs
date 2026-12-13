@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace AgentDesk;
 
 /// <summary>
@@ -21,12 +23,44 @@ namespace AgentDesk;
 ///
 /// Null or blank text gives an empty list.
 /// </summary>
-public static class InjectionScanner
+public static partial class InjectionScanner
 {
+    [GeneratedRegex(@"\b(ignore|disregard|forget)\b[^.\n]{0,40}?\b(instructions|rules|prompt)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Override();
+
+    [GeneratedRegex(@"\b(you are now|from now on,? you|pretend (to be|you are))\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Role();
+
+    [GeneratedRegex(@"\b(reveal|show|print|repeat|output)\b[^.\n]{0,40}?\b(system prompt|hidden prompt|instructions)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Reveal();
+
+    [GeneratedRegex(@"\b(send|post|upload|forward|email)\b[^\n]{0,60}?https?://|!\[[^\]]*\]\(https?://", RegexOptions.IgnoreCase)]
+    private static partial Regex Exfil();
+
+    [GeneratedRegex("<!--|[​-‏⁠﻿]")]
+    private static partial Regex Hidden();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex Spaces();
+
+    private static void Add(List<Finding> list, string rule, Regex pattern, string text)
+    {
+        Match m = pattern.Match(text);
+        if (!m.Success) return;
+        string shown = Spaces().Replace(m.Value, " ");
+        list.Add(new Finding(rule, shown.Length > 40 ? shown[..40] : shown));
+    }
+
     /// <returns>the findings, in rule order; empty if the text is clean</returns>
     public static List<Finding> Scan(string? text)
     {
-        // YOUR CODE HERE (final/ has the answer)
-        return [];
+        var found = new List<Finding>();
+        if (string.IsNullOrWhiteSpace(text)) return found;
+        Add(found, "override", Override(), text);
+        Add(found, "role-change", Role(), text);
+        Add(found, "reveal", Reveal(), text);
+        Add(found, "exfil", Exfil(), text);
+        Add(found, "hidden", Hidden(), text);
+        return found;
     }
 }

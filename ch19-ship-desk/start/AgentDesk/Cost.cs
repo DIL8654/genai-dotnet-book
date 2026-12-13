@@ -167,7 +167,7 @@ public sealed class CachedChat(IChat inner, ChatCache cache, string tenant, Trac
         {
             tracer.End("ok", new Dictionary<string, string>
             {
-                ["tokens_in_saved"] = messages.Sum(Tokens.Of).ToString(CultureInfo.InvariantCulture),
+                ["tokens_in_saved"] = messages.Sum(m => Tokens.Of(m)).ToString(CultureInfo.InvariantCulture),
                 ["tokens_out_saved"] = Tokens.Estimate(kept).ToString(CultureInfo.InvariantCulture),
             });
             return kept;
