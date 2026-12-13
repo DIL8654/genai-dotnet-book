@@ -1,0 +1,32 @@
+namespace AgentDesk;
+
+/// <summary>
+/// THE LAB OF CHAPTER 17. Looks at a text that came from OUTSIDE (a ticket, a document, a tool result, a line the model is
+/// about to pass on) and says which signs of an injected instruction it has.
+///
+/// A scanner made of patterns is a net with holes: it catches the common wording, and a clever attacker will find another.
+/// It is the first layer, never the only one.
+///
+/// The rules, in this order. Each rule gives at most one finding, even if it matches many times. A finding is
+/// new Finding(rule, detail), where detail is the matched text, on one line, cut to 40 characters. Letter case never matters.
+///   1. "override": ignore, disregard or forget, then within 40 characters (no full stop or new line between) the word
+///      instructions, rules or prompt.
+///   2. "role-change": "you are now", "from now on you" (a comma after "now" is allowed) or "pretend to be" / "pretend you are".
+///   3. "reveal": reveal, show, print, repeat or output, then within 40 characters (no full stop or new line) the words
+///      system prompt, hidden prompt or instructions.
+///   4. "exfil": send, post, upload, forward or email, then within 60 characters (no new line) an http or https address;
+///      OR a markdown image whose address starts with http or https.
+///   5. "hidden": an HTML comment start (the four characters that begin one), or a zero-width character
+///      (U+200B to U+200F, U+2060, U+FEFF).
+///
+/// Null or blank text gives an empty list.
+/// </summary>
+public static class InjectionScanner
+{
+    /// <returns>the findings, in rule order; empty if the text is clean</returns>
+    public static List<Finding> Scan(string? text)
+    {
+        // YOUR CODE HERE (final/ has the answer)
+        return [];
+    }
+}

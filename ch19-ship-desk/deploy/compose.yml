@@ -1,0 +1,37 @@
+# A local stack: the program and PostgreSQL with pgvector. Ollama runs on the host (the model needs your GPU or CPU).
+# Start the database:  docker compose -f deploy/compose.yml up -d postgres
+# Run a command:       docker compose -f deploy/compose.yml run --rm app team acme "How do I export my data?"
+# NOT tried by the author.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: ${SEARCH_DB_PASSWORD:?set SEARCH_DB_PASSWORD in your shell or in a .env file that you do not commit}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk -d helpdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SEARCH_DB: Host=postgres;Port=5432;Database=helpdesk;Username=helpdesk;Password=${SEARCH_DB_PASSWORD}
+      SEARCH_ENDPOINT: http://host.docker.internal:11434/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - runs:/app/runs
+
+volumes:
+  pgdata:
+  runs:

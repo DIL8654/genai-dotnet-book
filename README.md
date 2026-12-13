@@ -24,6 +24,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 16 | [`ch16-trace-desk`](ch16-trace-desk/) | A trace for every run, a redactor, and offline reports on usage, health and sampling | draft v0.1 |
 | 17 | [`ch17-guard-desk`](ch17-guard-desk/) | Four guards around the model, a scanner you write, and a red-team file | draft v0.1 |
 | 18 | [`ch18-cost-desk`](ch18-cost-desk/) | An answer cache, a small-then-large model cascade, and a cost and time report | draft v0.1 |
+| 19 | [`ch19-ship-desk`](ch19-ship-desk/) | A release gate you write, a start check, and the files to run it in a container | draft v0.1 |
 
 Every chapter folder has the same shape:
 
