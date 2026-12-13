@@ -1,0 +1,23 @@
+# A build-server file for GitHub Actions. Copy it to .github/workflows/ci.yml in YOUR repository and change the folder names.
+# It runs the tests and the release gate with no model and no database. NOT tried by the author.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Tests (no model, no database)
+        working-directory: ch19-ship-desk/tests/AgentDesk.Tests
+        run: dotnet test
+      - name: Release gate on the stored evaluation reports
+        working-directory: ch19-ship-desk/final/AgentDesk
+        # The reports are made by `eval` on a machine that has the model, then stored. A no-go fails this step.
+        run: dotnet run -- release-check ../../samples/release/baseline.json ../../samples/release/candidate-good.json
