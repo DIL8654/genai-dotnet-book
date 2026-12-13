@@ -11,9 +11,9 @@
 
   <ItemGroup>
     <!-- IChatClient: one interface for every model provider. -->
-    <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.11.1" />
     <!-- Talks to any OpenAI-compatible endpoint, including Ollama on your laptop. -->
-    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.1" />
   </ItemGroup>
 
 </Project>
