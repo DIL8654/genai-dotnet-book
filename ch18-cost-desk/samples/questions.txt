@@ -1,0 +1,11 @@
+# One question per line:  tenant ; expectation ; question
+# expectation = notfound, or answer:file1,file2 (the answer must cite a piece from one of those files).
+# Lines that start with # are ignored.
+acme ; answer:security-overview.pdf ; How long do you keep tickets after they are closed?
+acme ; answer:password-reset.md,faq.json ; How do I reset my password?
+acme ; answer:sso-troubleshooting.md ; What does the error SSO-102 mean?
+acme ; answer:export-limits.md ; How many tasks can an export include?
+acme ; answer:faq.json ; How many guests can I invite for free?
+acme ; notfound ; Does Fjordline have an app for Windows Phone?
+acme ; notfound ; What is the capital of Norway?
+globex ; answer:globex-custom-domain.md ; What is our custom workspace address?
