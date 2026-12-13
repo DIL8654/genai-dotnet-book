@@ -19,6 +19,7 @@ Each chapter has its own folder. Start with the chapter's `README.md`.
 | 11 | [`ch11-agent-desk`](ch11-agent-desk/) | An agent: a tool loop with step and repeat limits, approval for changes, saved runs that can wait and resume | draft v0.1 |
 | 12 | [`ch12-team-desk`](ch12-team-desk/) | A team of agents: a router, a plan that is data and is checked, specialists with their own tools, and a writer | draft v0.1 |
 | 13 | [`ch13-mcp-desk`](ch13-mcp-desk/) | The ticket tools move into an MCP server process; a minimal client; admission rules for tools from outside | draft v0.1 |
+| 14 | [`ch14-harness-desk`](ch14-harness-desk/) | A run budget, retries with backoff, and a saved plan that resumes after an approval | draft v0.1 |
 
 Every chapter folder has the same shape:
 

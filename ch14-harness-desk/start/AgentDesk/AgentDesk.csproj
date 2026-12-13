@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- MCP Desk: the ticket tools run in a separate process and the agent reaches them over the Model Context Protocol. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AgentDesk</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
+    <!-- Talks to PostgreSQL (with the pgvector extension). We send the vector as text, so no extra package is needed. -->
+    <PackageReference Include="Npgsql" Version="9.*" />
+    <!-- Reads the text of PDF files. -->
+    <PackageReference Include="PdfPig" Version="0.1.*" />
+  </ItemGroup>
+
+</Project>

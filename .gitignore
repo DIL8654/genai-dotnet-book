@@ -2,3 +2,7 @@ usage.jsonl
 
 # saved agent runs
 runs/
+
+# build output
+bin/
+obj/
